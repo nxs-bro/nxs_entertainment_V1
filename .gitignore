@@ -1,0 +1,13 @@
+# Only the website and its scripts go to GitHub.
+# Private working files stay on this computer:
+/project-details/
+/images/
+/fonts/
+/site-shots/
+story*.html
+render.sh
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
