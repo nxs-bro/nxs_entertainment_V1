@@ -303,7 +303,10 @@ footer .brand svg{width:22px;height:22px}
 .gi .m{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gi .m b{font-family:var(--head);font-weight:500;font-size:19px;letter-spacing:-.01em}
 .gi .m span{font-size:13px;color:var(--g3);white-space:nowrap}
-.gi .tags{margin-top:8px;font-size:13px;color:var(--g3)}
+.gi .tags{margin-top:8px;font-size:13px;color:var(--g3);display:flex;gap:8px;white-space:nowrap}
+.gi .tags span{overflow:hidden;text-overflow:ellipsis}
+.gi .tags em,.by em{flex:none;font-style:normal;font-size:13px;font-weight:500;color:var(--ink)}
+.gi:hover em,.card:hover em{text-decoration:underline;text-underline-offset:3px}
 .gi.ph-item .m b{color:var(--g3)}
 .gal-cta{border-top:1px solid var(--t1);padding:clamp(50px,6vw,80px) 0 clamp(60px,7vw,100px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .gal-cta h3{font-size:clamp(28px,3vw,42px)}
@@ -726,7 +729,12 @@ footer .brand svg{width:22px;height:22px}
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const linkLabel = u => /youtu/.test(u) ? 'Watch on YouTube' : /spotify/.test(u) ? 'Listen on Spotify' : /apple\.com/.test(u) ? 'Listen on Apple Music' : /jiosaavn/.test(u) ? 'Listen on JioSaavn' : /instagram/.test(u) ? 'View on Instagram' : 'Open link';
   const playLabel = p => p.yt ? '▶ Play' : p.link ? 'Open ↗' : 'View';
-  const byLine = p => p.by.length ? `<div class="by">${avatars(p)}<span>${esc(p.by.join(' · '))}</span></div>`
+  // cards keep artists and services to one line: one or two names, then "+3 more" (the project window lists them all)
+  const short = (l, sep, max) => {
+    const n = l.slice(0, 2).join(sep).length <= max ? 2 : 1, more = l.length - n;
+    return `<span>${esc(l.slice(0, n).join(sep))}</span>${more > 0 ? `<em>+${more} more</em>` : ''}`;
+  };
+  const byLine = p => p.by.length ? `<div class="by">${avatars(p)}${short(p.by, ' · ', 24)}</div>`
     : p.loc ? `<div class="by"><span class="loc">${PIN}${esc(p.loc)}</span></div>` : '';
   const thumb = p => p.img || (p.yt ? `https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg` : '');
   const initials = n => n.replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -745,7 +753,7 @@ footer .brand svg{width:22px;height:22px}
       <div class="ph" style="aspect-ratio:16/9"><i></i>${pic(p)}<span class="view">${playLabel(p)}</span></div>
       <div class="m"><b>${esc(p.t)}</b><span>${p.y}</span></div>
       ${byLine(p)}
-      <div class="tags">${p.cats.map(label).join(', ')}</div>
+      <div class="tags">${short(p.cats.map(label), ', ', 34)}</div>
     </a>`).join('');
   // hero: top artists
   const TOP_ARTISTS = ['Priyan Pritam', 'Achurjya Borpatra', 'Deeplina Deka', 'Shankuraj Konwar', 'Omkara Motion'];
