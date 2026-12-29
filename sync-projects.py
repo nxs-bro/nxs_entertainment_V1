@@ -165,10 +165,10 @@ def main():
         loc = txt(cell(r, 'location'))
         if loc:
             p['loc'] = loc
-        # Vimeo bite: id, plus the extra code that unlisted links carry
-        b = re.search(r'vimeo\.com/(?:video/)?(\d+)(?:/([0-9a-f]+)|\S*?[?&]h=([0-9a-f]+))?', txt(cell(r, 'bite link')))
+        # 9:16 bite: a YouTube Shorts (or normal YouTube) link
+        b = re.search(r'(?:youtu\.be/|shorts/|embed/|[?&]v=)([\w-]{11})', txt(cell(r, 'bite link')))
         if b:
-            p['bite'] = b.group(1) + ('/' + (b.group(2) or b.group(3)) if b.group(2) or b.group(3) else '')
+            p['bite'] = b.group(1)
         for n in p['by']:
             partners.setdefault(norm(n), n)
         folder = os.path.join(PROJ_DIR, safe(t))

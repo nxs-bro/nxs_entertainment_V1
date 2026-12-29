@@ -339,10 +339,9 @@ footer .brand svg{width:22px;height:22px}
 .bc::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .bc i{position:absolute;left:12px;top:12px;z-index:1;width:38px;height:38px;border-radius:50%;background:#ff6a1a;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:13px;padding-left:2px}
 .bc b{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;color:#fff;font-weight:500;font-size:14px;line-height:1.25}
-.bc em{position:absolute;right:8px;top:16px;z-index:1;font-style:normal;font-size:12px;padding:5px 9px;border-radius:99px;background:#fff;color:var(--ink)}
 .bv{position:fixed;inset:0;z-index:90;background:rgba(8,8,8,.96);display:grid;place-items:center}
 .bv-box{position:relative;height:min(94vh,900px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
-.bv-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bv-box iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0}
 .bv-tap{position:absolute;inset:0;width:100%;touch-action:none}
 .bv-t{position:absolute;left:0;right:0;bottom:0;padding:80px 18px 22px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;pointer-events:none}
 .bv-t b{display:block;font-family:var(--head);font-weight:500;font-size:22px;margin-bottom:12px}
@@ -691,7 +690,7 @@ footer .brand svg{width:22px;height:22px}
   // img: thumbnail in /projects (falls back to the YouTube thumbnail). Partner photos: PARTNER_PHOTOS below.
   const PROJECTS = [
     {"t": "Gathi Guthi", "y": "2026", "by": ["Omkara Motion", "Deeplina Deka", "Achurjya Borpatra"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/617qYl867Wo", "yt": "617qYl867Wo"},
-    {"t": "Bhal Puwa Na", "y": "2026", "by": ["ASHWIN RECORDS"], "cats": ["direction", "cinematography", "video-editing-colour-grading"], "link": "https://youtu.be/B_Sk05Jvy5w", "yt": "B_Sk05Jvy5w", "bite": "1258615641"},
+    {"t": "Bhal Puwa Na", "y": "2026", "by": ["ASHWIN RECORDS"], "cats": ["direction", "cinematography", "video-editing-colour-grading"], "link": "https://youtu.be/B_Sk05Jvy5w", "yt": "B_Sk05Jvy5w", "bite": "kzyWxOK579E"},
     {"t": "Zubeen Generation", "y": "2026", "by": ["Priyan Pritam", "Studio 8's"], "cats": ["direction", "cinematography", "video-editing-colour-grading", "poster-graphic-design", "music-distribution"], "link": "https://youtu.be/TspTattGNAY", "yt": "TspTattGNAY"},
     {"t": "Bidekhot Apun Manuh", "y": "2026", "by": ["Zenith Art Studio"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/xkrHPaD6uA8", "yt": "xkrHPaD6uA8"},
     {"t": "Xomoy", "y": "2026", "by": ["Ratul Raj musical"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/5ZSPRJwECTA", "yt": "5ZSPRJwECTA"},
@@ -877,43 +876,48 @@ footer .brand svg{width:22px;height:22px}
       $('#pmVideo').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0&playsinline=1" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
   };
-  // 9:16 bites on Vimeo ("id" or "id/code"): a row of cards, this project first, then the other projects that have one.
-  // A bite that Vimeo will not show to the public stays hidden on the live site; on this computer it is marked Private.
-  const LOCAL = /^(localhost|127\.|192\.168\.)/.test(location.hostname), biteInfo = {};
-  const checkBite = b => biteInfo[b] = biteInfo[b] || fetch('https://vimeo.com/api/oembed.json?width=720&url=' + encodeURIComponent('https://vimeo.com/' + b))
-    .then(r => r.ok ? r.json() : null).then(d => ({ ok: !!d, img: d && d.thumbnail_url })).catch(() => ({ ok: false }));
+  // 9:16 bites on YouTube (Shorts): a row of cards, this project first, then the other projects that have one.
   let bites = [];
-  const showBites = async p => {
-    $('#pmBites').hidden = true; $('#pmShelf').innerHTML = ''; bites = [];
-    if (!p.bite) return;
-    const all = [p, ...PROJECTS.filter(x => x.bite && x !== p)], info = await Promise.all(all.map(x => checkBite(x.bite)));
-    if (PROJECTS[pmNow] !== p || (!info[0].ok && !LOCAL)) return;
-    const rows = all.map((x, i) => ({ p: x, ...info[i] })).filter(x => x.ok || LOCAL);
-    bites = rows.map(x => x.p);
-    $('#pmBitesT').textContent = rows.length > 1 ? 'Bites' : 'Bite';
-    $('#pmShelf').innerHTML = rows.map((x, i) => `<button class="bc" data-i="${i}" aria-label="Play bite: ${esc(x.p.t)}"><img src="${x.img || thumb(x.p).replace('hqdefault', 'maxresdefault')}" onerror="this.onerror=null;this.src='${thumb(x.p)}'" alt=""><i>▶</i>${x.ok ? '' : '<em>Private</em>'}<b>${esc(x.p.t)}</b></button>`).join('');
-    $('#pmBites').hidden = false;
+  const biteCover = (p, k) => `https://i.ytimg.com/vi/${p.bite}/${k}.jpg`;
+  const showBites = p => {
+    bites = p.bite ? [p, ...PROJECTS.filter(x => x.bite && x !== p)] : [];
+    $('#pmBites').hidden = !bites.length;
+    $('#pmBitesT').textContent = bites.length > 1 ? 'Bites' : 'Bite';
+    $('#pmShelf').innerHTML = bites.map((x, i) => `<button class="bc" data-i="${i}" aria-label="Play bite: ${esc(x.t)}"><img src="${biteCover(x, 'oardefault')}" onerror="this.onerror=null;this.src='${biteCover(x, 'hqdefault')}'" alt=""><i>▶</i><b>${esc(x.t)}</b></button>`).join('');
   };
   // full-screen bite player: tap = pause, swipe or arrows = next
-  const bv = $('#bv');
-  let bvAt = 0, bvPlaying = false, bvWait;
-  const vimeo = (method, value) => { const f = $('#bvPlayer iframe'); if (f) f.contentWindow.postMessage(JSON.stringify({ method, value }), 'https://player.vimeo.com'); };
+  const bv = $('#bv'), YT = 'https://www.youtube-nocookie.com';
+  let bvAt = 0, bvPlaying = false, bvLen = 0, bvWait;
+  const ytSend = m => { const f = $('#bvPlayer iframe'); if (f) f.contentWindow.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...m }), YT); };
+  const ytDo = (func, ...args) => ytSend({ event: 'command', func, args });
+  // YouTube picks the quality from the player's size, so the player is really 1080x1920 and shrunk to fit the screen
+  const fitBite = () => {
+    const f = $('#bvPlayer iframe'), b = $('.bv-box'); if (!f) return;
+    const k = Math.min(b.clientWidth / 1080, b.clientHeight / 1920);
+    f.style.transform = `translate(${(b.clientWidth - 1080 * k) / 2}px, ${(b.clientHeight - 1920 * k) / 2}px) scale(${k})`;
+  };
+  addEventListener('resize', fitBite);
   const showBite = i => {
     bvAt = (i + bites.length) % bites.length;
-    const p = bites[bvAt], [id, code] = p.bite.split('/');
-    bvPlaying = false; $('#bvBar').style.width = 0; $('#bvTitle').textContent = p.t;
+    const p = bites[bvAt];
+    bvPlaying = false; bvLen = 0; $('#bvBar').style.width = 0; $('#bvTitle').textContent = p.t;
     $('#bvUp').hidden = $('#bvDn').hidden = bites.length < 2;
-    $('#bvPlayer').innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?${code ? 'h=' + code + '&' : ''}autoplay=1&loop=1&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&api=1" title="${esc(p.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    // some phones block autoplay with sound: then let taps reach Vimeo's own play button
+    $('#bvPlayer').innerHTML = `<iframe src="${YT}/embed/${p.bite}?autoplay=1&controls=0&rel=0&playsinline=1&fs=0&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(p.t)}" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+    fitBite();
+    $('#bvPlayer iframe').addEventListener('load', () => ytSend({ event: 'listening' }));
+    // some phones block autoplay with sound: then let taps reach YouTube's own play button
     $('#bvTap').hidden = false; clearTimeout(bvWait); bvWait = setTimeout(() => { if (!bvPlaying) $('#bvTap').hidden = true; }, 3500);
   };
   addEventListener('message', e => {
-    if (e.origin !== 'https://player.vimeo.com' || bv.hidden || e.source !== ($('#bvPlayer iframe') || {}).contentWindow) return;
+    if (e.origin !== YT || bv.hidden || e.source !== ($('#bvPlayer iframe') || {}).contentWindow) return;
     let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch (x) { return; }
-    if (d.event === 'ready') ['play', 'pause', 'playProgress'].forEach(n => vimeo('addEventListener', n));
-    if (d.event === 'play' || d.event === 'playProgress') { bvPlaying = true; $('#bvTap').hidden = false; }
-    if (d.event === 'pause') bvPlaying = false;
-    if (d.event === 'playProgress' && d.data) $('#bvBar').style.width = d.data.percent * 100 + '%';
+    const n = d.info; if (!n || typeof n !== 'object') return;
+    if (n.playerState === 1) { bvPlaying = true; $('#bvTap').hidden = false; }
+    if (n.playerState === 2) bvPlaying = false;
+    if (n.playerState === 0) { ytDo('seekTo', 0, true); ytDo('playVideo'); }   // plays again from the start
+    if (n.duration) bvLen = n.duration;
+    if (!bvLen || n.currentTime == null) return;
+    $('#bvBar').style.width = n.currentTime / bvLen * 100 + '%';
   });
   const openBite = i => { showMain(PROJECTS[pmNow]); bv.hidden = false; showBite(i); history.pushState(null, '', '#bite'); $('#bvClose').focus(); };
   const closeBite = fromHistory => {
@@ -930,7 +934,7 @@ footer .brand svg{width:22px;height:22px}
   $('#bvTap').addEventListener('pointerdown', e => bvY = e.clientY);
   $('#bvTap').addEventListener('pointerup', e => {
     const d = e.clientY - bvY;
-    if (Math.abs(d) > 50) { if (bites.length > 1) showBite(bvAt + (d < 0 ? 1 : -1)); } else vimeo(bvPlaying ? 'pause' : 'play');
+    if (Math.abs(d) > 50) { if (bites.length > 1) showBite(bvAt + (d < 0 ? 1 : -1)); } else ytDo(bvPlaying ? 'pauseVideo' : 'playVideo');
   });
   bv.addEventListener('click', e => { if (e.target === bv) closeBite(); });
   addEventListener('keydown', e => {
