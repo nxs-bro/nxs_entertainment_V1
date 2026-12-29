@@ -46,7 +46,7 @@ h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.025em;line-hei
 .dark .note{color:var(--g4)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .3s var(--ease),background .3s,color .3s}
 .btn:hover{transform:translateY(-2px)}
-.btn.k{background:var(--ink);color:var(--white)} .btn.w{background:var(--white);color:var(--ink)}
+.btn.k{background:var(--ink);color:var(--white)} .btn.w{background:var(--white);color:var(--ink)} .btn.hot{background:#ff6a1a;color:var(--ink)} .btn.hot:hover{background:#ff8038}
 .btn.o{border:1px solid currentColor}
 .wrap{padding:0 var(--x)}
 section{position:relative}
@@ -144,7 +144,7 @@ header.scrolled{border-color:var(--t1)}
 #about h2{font-size:clamp(36px,5.2vw,74px);max-width:1100px;margin-top:28px}
 #about h2 .mute{color:var(--g2)}
 #about .sig{margin-top:18px}
-.cols{margin-top:clamp(70px,9vw,130px);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cols{margin-top:clamp(70px,9vw,130px);display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:24px}
 .cols div{border-top:1px solid var(--ink3);padding-top:20px}
 .cols b{display:block;font-family:var(--head);font-weight:500;font-size:clamp(20px,1.8vw,24px)}
 .cols span{display:block;margin-top:8px;font-size:15px;color:#8f8f8a}
@@ -166,9 +166,6 @@ header.scrolled{border-color:var(--t1)}
 .row .a{font-size:20px;text-align:right;color:var(--g4);transition:color .3s,transform .4s var(--ease)}
 .row:hover .t{transform:translateX(10px)}
 .row:hover .a{color:var(--ink);transform:translateX(4px)}
-.peek{border-radius:12px;overflow:hidden;position:absolute;width:200px;height:140px;background:var(--t1);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s var(--ease);z-index:3;box-shadow:0 24px 50px rgba(0,0,0,.10)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek span{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
 .services-note{position:absolute;right:0;top:-58px;transform:rotate(-4deg)}
 
 /* ================= WORK ================= */
@@ -361,7 +358,7 @@ footer .brand svg{width:22px;height:22px}
   .row{grid-template-columns:44px 1fr 28px;padding:16px 0}
   .row .d{grid-column:2;grid-row:2;margin-top:4px;font-size:14px}
   .row .a{grid-column:3;grid-row:1}
-  .peek,.services-note{display:none}
+  .services-note{display:none}
   .grid{grid-template-columns:1fr 1fr}
   .card:first-child{grid-column:1/-1;grid-row:auto}
   .card:first-child .ph{min-height:0;flex:none;aspect-ratio:16/9}
@@ -439,7 +436,7 @@ footer .brand svg{width:22px;height:22px}
   <div class="wrap nav">
     <a href="#hero" class="brand"><svg fill="#0d0d0d"><use href="#bird"/></svg>NXS Entertainment</a>
     <nav class="links" id="links"><a href="#work">Work</a><a href="#projects" class="openGal">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-    <a href="#contact" class="btn k">Start a project</a>
+    <a href="#contact" class="btn hot">Start a project</a>
     <button class="menu" id="menuBtn" aria-label="Menu"><i></i></button>
   </div>
 </header>
@@ -453,7 +450,7 @@ footer .brand svg{width:22px;height:22px}
       <p class="p rv d2">NXS Entertainment is a production studio for films, ads, web series, music and weddings. We direct and shoot, edit and colour, design and animate, and produce and release music.</p>
       <div class="hero-cta rv d2">
         <a href="#contact" class="btn k">Start a project →</a>
-        <button class="btn o openGal">See our work</button>
+        <button class="btn hot openGal">See our work</button>
       </div>
     </div>
     <div class="rv d3" style="position:relative">
@@ -485,7 +482,6 @@ footer .brand svg{width:22px;height:22px}
   </div>
   <div class="list" id="list">
     <div class="note services-note">pick one ↓</div>
-    <div class="peek" id="peek"><span id="peekT">Preview</span></div>
   </div>
 </section>
 
@@ -515,7 +511,7 @@ footer .brand svg{width:22px;height:22px}
       </div>
     </div>
     <footer>
-      <span class="brand"><svg fill="#f5f5f2"><use href="#bird"/></svg>NXS Entertainment</span>
+      <a href="#hero" class="brand" aria-label="NXS Entertainment, back to top"><svg fill="#f5f5f2"><use href="#bird"/></svg>NXS Entertainment</a>
       <span class="signoff">See you on set,<span class="note">Team NXS</span></span>
       <span>© 2026 · @nxs_entertainment</span>
     </footer>
@@ -550,7 +546,7 @@ footer .brand svg{width:22px;height:22px}
 <!-- ============ PROJECTS GALLERY ============ -->
 <div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Projects gallery" aria-hidden="true">
   <div class="bar wrap">
-    <span class="brand"><svg fill="#0d0d0d"><use href="#bird"/></svg>NXS Entertainment</span>
+    <a href="#hero" class="brand" id="galHome" aria-label="NXS Entertainment, back to home page"><svg fill="#0d0d0d"><use href="#bird"/></svg>NXS Entertainment</a>
     <button class="close" id="galClose"><span>Close</span><i>✕</i></button>
   </div>
   <div class="wrap">
@@ -564,7 +560,7 @@ footer .brand svg{width:22px;height:22px}
     <div class="empty" id="galEmpty">No projects match these filters yet.</div>
     <div class="gal-cta">
       <div><h3>Like what you see?</h3><span class="note">let's make yours next.</span></div>
-      <button class="btn k" id="galStart">Start a project →</button>
+      <button class="btn hot" id="galStart">Start a project →</button>
     </div>
   </div>
 </div>
@@ -646,6 +642,7 @@ footer .brand svg{width:22px;height:22px}
   // ---- nav ----
   const header = $('header');
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+  $$('.nav .brand, footer .brand').forEach(b => b.addEventListener('click', e => { e.preventDefault(); header.classList.remove('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
   $('#menuBtn').addEventListener('click', () => header.classList.toggle('open'));
   $$('#links a').forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
 
@@ -678,6 +675,7 @@ footer .brand svg{width:22px;height:22px}
     {"t": "Lori", "y": "2026", "by": ["Abhilash Choudhury"], "cats": ["direction", "video-editing-colour-grading", "poster-graphic-design"], "link": "https://youtu.be/CIPEfIjlotI", "yt": "CIPEfIjlotI"},
     {"t": "BCHSS Theme Song", "y": "2026", "by": ["Priyan Pritam", "TAAZ"], "cats": ["poster-graphic-design"], "link": "https://youtu.be/t0BkWB_9bLE", "yt": "t0BkWB_9bLE"},
     {"t": "ARTONAAD", "y": "2026", "by": ["TAAZ", "GRRAVITY"], "cats": ["music-production"], "link": "https://youtu.be/SW3CxmNSUW8", "yt": "SW3CxmNSUW8"},
+    {"t": "TASHIN KHAN WEDS JAVED AKHTAR", "y": "2026", "by": [], "cats": ["wedding-photography"], "link": "https://youtu.be/rbweweG8Ek0", "yt": "rbweweG8Ek0", "loc": "Guwahati,Assam,India"},
     {"t": "Roi Jaa", "y": "2025", "by": ["Omkara Motion", "Shankuraj Konwar"], "cats": ["poster-graphic-design"], "link": "https://youtu.be/Qht5_Zscunk", "yt": "Qht5_Zscunk"},
     {"t": "MOROME BISARISE", "y": "2025", "by": ["Priyan Pritam", "Nasim Arman"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "2d-animation-motion-design"], "link": "https://youtu.be/sGf_2WneCBM", "yt": "sGf_2WneCBM"},
     {"t": "Edin Sume Akash", "y": "2025", "by": ["Omkara Motion", "Shankuraj Konwar"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/15AXR8KYHwo", "yt": "15AXR8KYHwo"},
@@ -748,25 +746,19 @@ footer .brand svg{width:22px;height:22px}
 
   // home: services list, grouped
   let num = 0;
-  $('#peek').insertAdjacentHTML('beforebegin', GROUPS.map(g => {
+  $('#list').insertAdjacentHTML('beforeend', GROUPS.map(g => {
     const items = SVC.filter(x => x.g === g.k);
     return (GROUPS.length > 1 ? `<div class="grp-h rv">${esc(g.n)}<span>${items.length} ${items.length === 1 ? 'service' : 'services'}</span></div>` : '') +
       items.map(x => `<div class="row rv" data-k="${x.k}"><span class="n">${String(++num).padStart(2, '0')}</span><span class="t">${esc(x.n)}</span><span class="d">${esc(x.d)}</span><span class="a">→</span></div>`).join('');
   }).join(''));
   // who we are: one column per group
   $('#aboutCols').innerHTML = GROUPS.map((g, i) => `<div class="rv${i ? ' d' + Math.min(i, 3) : ''}"><b>${esc(g.n)}</b><span>${esc(SVC.filter(x => x.g === g.k).map(x => x.n).join(', '))}</span></div>`).join('');
-  $('#aboutCols').style.gridTemplateColumns = innerWidth > 980 ? `repeat(${Math.min(GROUPS.length, 4)},1fr)` : '';
+  $('#aboutCols').style.setProperty('--n', Math.min(GROUPS.length, 4));
   // contact: one chip per service
   $('#opts').innerHTML = SVC.map(x => `<button class="opt">${esc(x.n)}</button>`).join('') + '<button class="opt">Not sure yet</button>';
   $$('.opt').forEach(o => o.addEventListener('click', () => { o.classList.toggle('on'); }));
-  // services rows: hover preview + open the gallery on that service
-  const list = $('#list'), peek = $('#peek'), peekT = $('#peekT');
-  $$('.row').forEach(r => {
-    r.addEventListener('mouseenter', () => { peek.classList.add('on'); peekT.textContent = r.querySelector('.t').textContent; });
-    r.addEventListener('mouseleave', () => peek.classList.remove('on'));
-    r.addEventListener('click', () => openGallery(r.dataset.k));
-  });
-  list.addEventListener('mousemove', e => { const b = list.getBoundingClientRect(); peek.style.left = (e.clientX - b.left + 130) + 'px'; peek.style.top = (e.clientY - b.top) + 'px'; });
+  // services rows: open the gallery on that service
+  $$('.row').forEach(r => r.addEventListener('click', () => openGallery(r.dataset.k)));
   const yrSel = $('#yrSel');
   yrSel.innerHTML = ['all', ...YEARS].map(y => `<option value="${y}"></option>`).join('');
   yrSel.addEventListener('change', () => applyFilter(current, yrSel.value));
@@ -839,6 +831,10 @@ footer .brand svg{width:22px;height:22px}
   subF.addEventListener('click', e => { const b = e.target.closest('.sf'); if (b) applyFilter(b.dataset.k); });
   $$('.openGal').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('header').classList.remove('open'); openGallery('all'); }));
   $('#galClose').addEventListener('click', () => closeGallery());
+  $('#galHome').addEventListener('click', e => {   // logo in the gallery = home page
+    e.preventDefault(); closeGallery();
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 60);
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pm').classList.contains('open')) closeGallery(); });
   addEventListener('popstate', () => { if (location.hash !== '#projects') closeGallery(true); });
   $('#galStart').addEventListener('click', () => {
