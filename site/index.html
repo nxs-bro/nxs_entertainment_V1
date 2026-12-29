@@ -337,6 +337,13 @@ footer .brand svg{width:22px;height:22px}
 .pm-bites h4{font-family:var(--head);font-weight:500;font-size:21px;letter-spacing:-.01em}
 .shelf{display:flex;gap:12px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
 .bc{position:relative;flex:0 0 170px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--ink);text-align:left}
+#bites{padding-bottom:clamp(90px,10vw,140px)}
+#homeShelf{gap:16px;margin-top:clamp(28px,4vw,48px)}
+#homeShelf .bc{flex:0 0 max(170px,calc((100% - 64px)/5))}
+.bc.all-b{background:var(--t2);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;color:var(--ink);font-size:14px}
+.bc.all-b::after{display:none}
+.bc.all-b strong{font-family:var(--head);font-weight:500;font-size:clamp(20px,1.8vw,26px);line-height:1.1}
+.bc.all-b:hover{background:var(--t1)}
 .bc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .bc:hover img{transform:scale(1.05)}
 .bc::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
@@ -513,6 +520,11 @@ footer .brand svg{width:22px;height:22px}
   </div>
   <div class="grid" id="recent"></div>
   <div class="more rv"><button class="btn k openGal">See more projects <span id="moreCount"></span> →</button></div>
+</section>
+
+<section id="bites" class="wrap" hidden>
+  <div class="sec-top"><div class="rv"><div class="lbl">Short clips</div><h2>Bites</h2></div></div>
+  <div class="shelf rv d1" id="homeShelf"></div>
 </section>
 
 <section id="contact" class="dark">
@@ -887,11 +899,12 @@ footer .brand svg{width:22px;height:22px}
   // 9:16 bites on YouTube (Shorts): a row of cards, this project first, then the other projects that have one.
   let bites = [];
   const biteCover = (p, k) => `https://i.ytimg.com/vi/${p.bite}/${k}.jpg`;
+  const biteCard = (x, i) => `<button class="bc" data-i="${i}" aria-label="Play bite: ${esc(x.t)}"><img src="${biteCover(x, 'oardefault')}" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src='${biteCover(x, 'hqdefault')}'" alt=""><i>▶</i><b>${esc(x.t)}</b></button>`;
   const showBites = p => {
     bites = p.bite ? [p, ...PROJECTS.filter(x => x.bite && x !== p)] : [];
     $('#pmBites').hidden = !bites.length;
     $('#pmBitesT').textContent = bites.length > 1 ? 'Bites' : 'Bite';
-    $('#pmShelf').innerHTML = bites.map((x, i) => `<button class="bc" data-i="${i}" aria-label="Play bite: ${esc(x.t)}"><img src="${biteCover(x, 'oardefault')}" onerror="this.onerror=null;this.src='${biteCover(x, 'hqdefault')}'" alt=""><i>▶</i><b>${esc(x.t)}</b></button>`).join('');
+    $('#pmShelf').innerHTML = bites.map(biteCard).join('');
   };
   // full-screen bite player: tap = pause, swipe or arrows = next
   const bv = $('#bv'), YT = 'https://www.youtube-nocookie.com';
@@ -927,17 +940,32 @@ footer .brand svg{width:22px;height:22px}
     if (!bvLen || n.currentTime == null) return;
     $('#bvBar').style.width = n.currentTime / bvLen * 100 + '%';
   });
-  const openBite = i => { showMain(PROJECTS[pmNow]); bv.hidden = false; showBite(i); history.pushState(null, '', '#bite'); $('#bvClose').focus(); };
+  const pmOpen = () => $('#pm').classList.contains('open');
+  const openBite = i => {
+    if (pmOpen()) showMain(PROJECTS[pmNow]);           // stops the main video
+    document.body.classList.add('locked'); bv.hidden = false;
+    showBite(i); history.pushState(null, '', '#bite'); $('#bvClose').focus();
+  };
   const closeBite = fromHistory => {
     if (bv.hidden) return;
     clearTimeout(bvWait); bv.hidden = true; $('#bvPlayer').innerHTML = '';
+    if (!pmOpen() && !gal.classList.contains('open')) document.body.classList.remove('locked');
     if (!fromHistory && location.hash === '#bite') history.back();
   };
   $('#pmShelf').addEventListener('click', e => { const b = e.target.closest('.bc'); if (b) openBite(+b.dataset.i); });
   $('#bvClose').addEventListener('click', () => closeBite());
   $('#bvUp').addEventListener('click', () => showBite(bvAt - 1));
   $('#bvDn').addEventListener('click', () => showBite(bvAt + 1));
-  $('#bvOpen').addEventListener('click', () => { const i = PROJECTS.indexOf(bites[bvAt]); closeBite(); if (i !== pmNow) { if (!pmList.includes(i)) pmList = PROJECTS.map((_, k) => k); showProject(i); } });
+  $('#bvOpen').addEventListener('click', () => { const i = PROJECTS.indexOf(bites[bvAt]), inProject = pmOpen(); closeBite(); if (!inProject) setTimeout(() => openProject(i), 150); else if (i !== pmNow) { if (!pmList.includes(i)) pmList = PROJECTS.map((_, k) => k); showProject(i); } });
+  // home: the newest bites; when there are more than 5, the last tile leads to the projects page
+  const homeBites = PROJECTS.filter(p => p.bite), homeN = homeBites.length > 5 ? 4 : 5;
+  $('#bites').hidden = !homeBites.length;
+  $('#homeShelf').innerHTML = homeBites.slice(0, homeN).map(biteCard).join('') +
+    (homeBites.length > homeN ? `<button class="bc all-b"><strong>See more →</strong>${homeBites.length - homeN} more bites</button>` : '');
+  $('#homeShelf').addEventListener('click', e => {
+    const b = e.target.closest('.bc'); if (!b) return;
+    if (b.classList.contains('all-b')) openGallery('all'); else { bites = homeBites; openBite(+b.dataset.i); }
+  });
   let bvY = null;
   $('#bvTap').addEventListener('pointerdown', e => bvY = e.clientY);
   $('#bvTap').addEventListener('pointerup', e => {
