@@ -315,33 +315,52 @@ footer .brand svg{width:22px;height:22px}
 .pm{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:4vh 20px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility .4s}
 .pm.open{visibility:visible;opacity:1}
 .pm-back{position:fixed;inset:0;background:rgba(13,13,13,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.pm-box{position:relative;width:min(1040px,100%,96vh);max-height:92vh;display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .5s var(--ease)}
+.pm-box{position:relative;width:min(1040px,100%,96vh);max-height:92vh;background:var(--paper);border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;transform:translateY(24px) scale(.98);transition:transform .5s var(--ease)}
 .pm.open .pm-box{transform:none}
 .pm-x{position:fixed;right:18px;top:18px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:16px;display:grid;place-items:center;transition:background .3s,color .3s}
 .pm-x:hover{background:var(--ink);color:#fff}
-.pm-video{position:relative;flex:none;aspect-ratio:16/9;background:var(--ink)}
+.pm-video{position:relative;aspect-ratio:16/9;background:var(--ink)}
 .pm-video .noimg b{font-size:clamp(28px,4vw,52px)}
 .pm-video img,.pm-video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .pm-video .big{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
 .pm-video .big i{width:84px;height:84px;border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:24px;padding-left:5px;transition:transform .4s var(--ease)}
 .pm-video .big:hover i{transform:scale(1.08)}
 .pm-video .big span{position:absolute;left:24px;bottom:20px;color:#fff;font-size:14px}
-.pm-body{padding:clamp(22px,3vw,40px);overflow-y:auto;overscroll-behavior:contain;min-height:0}
-.pm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.pm-head h3{font-size:clamp(30px,3.6vw,48px);margin-top:12px}
-.pm-head .btn{height:46px}
-.pm-info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:clamp(26px,3vw,40px);padding-top:clamp(22px,2.6vw,32px);border-top:1px solid var(--t1)}
-.pm-people{list-style:none;margin-top:16px;display:grid;gap:14px}
-.pm-people li{display:flex;align-items:center;gap:14px;font-size:17px}
+.pm-body{padding:clamp(22px,3vw,36px)}
+.pm-body h3{font-size:clamp(30px,3.6vw,48px);margin-top:10px}
+.pm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 28px;flex-wrap:wrap}
+.pm-info{display:flex;flex-wrap:wrap;align-items:center;gap:18px 20px;margin-top:22px;padding-top:22px;border-top:1px solid var(--t1)}
+.pm-bites{margin-top:26px;padding-top:22px;border-top:1px solid var(--t1)}
+.pm-bites h4{font-family:var(--head);font-weight:500;font-size:21px;letter-spacing:-.01em}
+.shelf{display:flex;gap:12px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.bc{position:relative;flex:0 0 170px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--ink);text-align:left}
+.bc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.bc:hover img{transform:scale(1.05)}
+.bc::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.bc i{position:absolute;left:12px;top:12px;z-index:1;width:38px;height:38px;border-radius:50%;background:#ff6a1a;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:13px;padding-left:2px}
+.bc b{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;color:#fff;font-weight:500;font-size:14px;line-height:1.25}
+.bc em{position:absolute;right:8px;top:16px;z-index:1;font-style:normal;font-size:12px;padding:5px 9px;border-radius:99px;background:#fff;color:var(--ink)}
+.bv{position:fixed;inset:0;z-index:90;background:rgba(8,8,8,.96);display:grid;place-items:center}
+.bv-box{position:relative;height:min(94vh,900px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000}
+.bv-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bv-tap{position:absolute;inset:0;width:100%;touch-action:none}
+.bv-t{position:absolute;left:0;right:0;bottom:0;padding:80px 18px 22px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;pointer-events:none}
+.bv-t b{display:block;font-family:var(--head);font-weight:500;font-size:22px;margin-bottom:12px}
+.bv-t .btn{height:44px;padding:0 20px;font-size:14px;pointer-events:auto}
+.bv-bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ff6a1a;transition:width .3s linear}
+.bv-up{top:calc(50% - 50px)}.bv-dn{top:calc(50% + 8px)}
+.pm-people{list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px}
+.pm-people li{display:flex;align-items:center;gap:12px;font-size:16px}
+.pm-people li.pick::after{display:none}
 .pm-people .av{width:48px;height:48px;font-size:14px;border:0;margin:0}
-.pm-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.pm-tags{display:flex;flex-wrap:wrap;gap:8px}
 .pm-tags button{height:38px;padding:0 16px;border:1px solid var(--t1);border-radius:999px;font-size:14px;color:#55554f;transition:background .3s,color .3s,border-color .3s}
 .pm-tags button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pm-note{display:block;margin-top:12px;font-size:18px}
-.pm-nav{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(28px,3.4vw,44px);padding-top:20px;border-top:1px solid var(--t1);font-size:15px}
+.pm-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--t1);font-size:15px}
+.pm-step{display:flex;align-items:center;gap:22px;width:100%;justify-content:space-between}
 .pm-nav button{font-weight:500;padding:8px 0}
 .pm-nav button:hover{color:var(--g2)}
-.pm-nav span{font-size:13px;color:var(--g3)}
+#pmPos{font-size:13px;color:var(--g3)}
 
 /* ================= RESPONSIVE ================= */
 @media (max-width:980px){
@@ -369,8 +388,9 @@ footer .brand svg{width:22px;height:22px}
   .hero-cta .btn{flex:1;justify-content:center}
   .pm{padding:64px 10px 12px}
   .pm-box{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px)}
-  .pm-info{grid-template-columns:1fr}
   .pm-head .btn{width:100%}
+  .bv-box{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0}
+  .bv-up,.bv-dn{display:none}
   .gal-grid{grid-template-columns:1fr}
   .head-r{width:100%;align-items:stretch;flex-direction:column-reverse}
   .sels{width:100%;gap:8px}
@@ -531,16 +551,21 @@ footer .brand svg{width:22px;height:22px}
         <a class="btn o" id="pmLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
       </div>
       <div class="pm-info">
-        <div id="pmWho"><div class="lbl" id="pmWhoL">Partners</div><ul class="pm-people" id="pmPeople"></ul></div>
-        <div><div class="lbl">What NXS did</div><div class="pm-tags" id="pmTags"></div><span class="note pm-note">tap a partner or service to see more</span></div>
+        <div id="pmWho"><ul class="pm-people" id="pmPeople"></ul></div>
+        <div class="pm-tags" id="pmTags"></div>
       </div>
+      <div class="pm-bites" id="pmBites" hidden><h4 id="pmBitesT">Bite</h4><div class="shelf" id="pmShelf"></div></div>
       <div class="pm-nav">
-        <button id="pmPrev">← Previous</button>
-        <span id="pmPos"></span>
-        <button id="pmNext">Next →</button>
+        <span class="pm-step"><button id="pmPrev">← Previous</button><span id="pmPos"></span><button id="pmNext">Next →</button></span>
       </div>
     </div>
   </div>
+</div>
+<div class="bv" id="bv" role="dialog" aria-modal="true" aria-label="Bite" hidden>
+  <div class="bv-box"><div id="bvPlayer"></div><button class="bv-tap" id="bvTap" aria-label="Pause or play"></button>
+    <div class="bv-t"><b id="bvTitle"></b><button class="btn w" id="bvOpen">Full project</button></div><i class="bv-bar" id="bvBar"></i></div>
+  <button class="pm-x" id="bvClose" aria-label="Close bite">✕</button>
+  <button class="pm-x bv-up" id="bvUp" aria-label="Previous bite">↑</button><button class="pm-x bv-dn" id="bvDn" aria-label="Next bite">↓</button>
 </div>
 
 <!-- ============ PROJECTS GALLERY ============ -->
@@ -667,7 +692,7 @@ footer .brand svg{width:22px;height:22px}
   // img: thumbnail in /projects (falls back to the YouTube thumbnail). Partner photos: PARTNER_PHOTOS below.
   const PROJECTS = [
     {"t": "Gathi Guthi", "y": "2026", "by": ["Omkara Motion", "Deeplina Deka", "Achurjya Borpatra"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/617qYl867Wo", "yt": "617qYl867Wo"},
-    {"t": "Bhal Puwa Na", "y": "2026", "by": ["ASHWIN RECORDS"], "cats": ["direction", "cinematography", "video-editing-colour-grading"], "link": "https://youtu.be/B_Sk05Jvy5w", "yt": "B_Sk05Jvy5w"},
+    {"t": "Bhal Puwa Na", "y": "2026", "by": ["ASHWIN RECORDS"], "cats": ["direction", "cinematography", "video-editing-colour-grading"], "link": "https://youtu.be/B_Sk05Jvy5w", "yt": "B_Sk05Jvy5w", "bite": "1258615641"},
     {"t": "Zubeen Generation", "y": "2026", "by": ["Priyan Pritam", "Studio 8's"], "cats": ["direction", "cinematography", "video-editing-colour-grading", "poster-graphic-design", "music-distribution"], "link": "https://youtu.be/TspTattGNAY", "yt": "TspTattGNAY"},
     {"t": "Bidekhot Apun Manuh", "y": "2026", "by": ["Zenith Art Studio"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/xkrHPaD6uA8", "yt": "xkrHPaD6uA8"},
     {"t": "Xomoy", "y": "2026", "by": ["Ratul Raj musical"], "cats": ["video-editing-colour-grading", "poster-graphic-design", "illustration", "2d-animation-motion-design"], "link": "https://youtu.be/5ZSPRJwECTA", "yt": "5ZSPRJwECTA"},
@@ -836,7 +861,7 @@ footer .brand svg{width:22px;height:22px}
     setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 60);
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pm').classList.contains('open')) closeGallery(); });
-  addEventListener('popstate', () => { if (location.hash !== '#projects') closeGallery(true); });
+  addEventListener('popstate', () => { if (!['#projects', '#watch'].includes(location.hash)) closeGallery(true); });
   $('#galStart').addEventListener('click', () => {
     if (current !== 'all' && !current.startsWith('g:')) { const n = label(current); $$('.opt').forEach(o => { if (o.textContent.toLowerCase() === n.toLowerCase()) o.classList.add('on'); }); }
     closeGallery();
@@ -845,28 +870,92 @@ footer .brand svg{width:22px;height:22px}
 
   // ---- project window ----
   const pm = $('#pm');
-  let pmList = [], pmAt = 0;
-  const playVideo = id => { $('#pmVideo').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
+  let pmList = [], pmAt = 0, pmNow = -1;
+  const showMain = p => {
+    if (!p.yt) { $('#pmVideo').innerHTML = pic(p); return; }
+    $('#pmVideo').innerHTML = `<img src="${thumb(p).replace('hqdefault', 'maxresdefault')}" onerror="this.onerror=null;this.src='${thumb(p)}'" alt=""><div class="big" role="button" aria-label="Play video"><i>▶</i><span>Play video</span></div>`;
+    $('#pmVideo .big').addEventListener('click', () => {
+      $('#pmVideo').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0&playsinline=1" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    });
+  };
+  // 9:16 bites on Vimeo ("id" or "id/code"): a row of cards, this project first, then the other projects that have one.
+  // A bite that Vimeo will not show to the public stays hidden on the live site; on this computer it is marked Private.
+  const LOCAL = /^(localhost|127\.|192\.168\.)/.test(location.hostname), biteInfo = {};
+  const checkBite = b => biteInfo[b] = biteInfo[b] || fetch('https://vimeo.com/api/oembed.json?width=720&url=' + encodeURIComponent('https://vimeo.com/' + b))
+    .then(r => r.ok ? r.json() : null).then(d => ({ ok: !!d, img: d && d.thumbnail_url })).catch(() => ({ ok: false }));
+  let bites = [];
+  const showBites = async p => {
+    $('#pmBites').hidden = true; $('#pmShelf').innerHTML = ''; bites = [];
+    if (!p.bite) return;
+    const all = [p, ...PROJECTS.filter(x => x.bite && x !== p)], info = await Promise.all(all.map(x => checkBite(x.bite)));
+    if (PROJECTS[pmNow] !== p || (!info[0].ok && !LOCAL)) return;
+    const rows = all.map((x, i) => ({ p: x, ...info[i] })).filter(x => x.ok || LOCAL);
+    bites = rows.map(x => x.p);
+    $('#pmBitesT').textContent = rows.length > 1 ? 'Bites' : 'Bite';
+    $('#pmShelf').innerHTML = rows.map((x, i) => `<button class="bc" data-i="${i}" aria-label="Play bite: ${esc(x.p.t)}"><img src="${x.img || thumb(x.p).replace('hqdefault', 'maxresdefault')}" onerror="this.onerror=null;this.src='${thumb(x.p)}'" alt=""><i>▶</i>${x.ok ? '' : '<em>Private</em>'}<b>${esc(x.p.t)}</b></button>`).join('');
+    $('#pmBites').hidden = false;
+  };
+  // full-screen bite player: tap = pause, swipe or arrows = next
+  const bv = $('#bv');
+  let bvAt = 0, bvPlaying = false, bvWait;
+  const vimeo = (method, value) => { const f = $('#bvPlayer iframe'); if (f) f.contentWindow.postMessage(JSON.stringify({ method, value }), 'https://player.vimeo.com'); };
+  const showBite = i => {
+    bvAt = (i + bites.length) % bites.length;
+    const p = bites[bvAt], [id, code] = p.bite.split('/');
+    bvPlaying = false; $('#bvBar').style.width = 0; $('#bvTitle').textContent = p.t;
+    $('#bvUp').hidden = $('#bvDn').hidden = bites.length < 2;
+    $('#bvPlayer').innerHTML = `<iframe src="https://player.vimeo.com/video/${id}?${code ? 'h=' + code + '&' : ''}autoplay=1&loop=1&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&api=1" title="${esc(p.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    // some phones block autoplay with sound: then let taps reach Vimeo's own play button
+    $('#bvTap').hidden = false; clearTimeout(bvWait); bvWait = setTimeout(() => { if (!bvPlaying) $('#bvTap').hidden = true; }, 3500);
+  };
+  addEventListener('message', e => {
+    if (e.origin !== 'https://player.vimeo.com' || bv.hidden || e.source !== ($('#bvPlayer iframe') || {}).contentWindow) return;
+    let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch (x) { return; }
+    if (d.event === 'ready') ['play', 'pause', 'playProgress'].forEach(n => vimeo('addEventListener', n));
+    if (d.event === 'play' || d.event === 'playProgress') { bvPlaying = true; $('#bvTap').hidden = false; }
+    if (d.event === 'pause') bvPlaying = false;
+    if (d.event === 'playProgress' && d.data) $('#bvBar').style.width = d.data.percent * 100 + '%';
+  });
+  const openBite = i => { showMain(PROJECTS[pmNow]); bv.hidden = false; showBite(i); history.pushState(null, '', '#bite'); $('#bvClose').focus(); };
+  const closeBite = fromHistory => {
+    if (bv.hidden) return;
+    clearTimeout(bvWait); bv.hidden = true; $('#bvPlayer').innerHTML = '';
+    if (!fromHistory && location.hash === '#bite') history.back();
+  };
+  $('#pmShelf').addEventListener('click', e => { const b = e.target.closest('.bc'); if (b) openBite(+b.dataset.i); });
+  $('#bvClose').addEventListener('click', () => closeBite());
+  $('#bvUp').addEventListener('click', () => showBite(bvAt - 1));
+  $('#bvDn').addEventListener('click', () => showBite(bvAt + 1));
+  $('#bvOpen').addEventListener('click', () => { const i = PROJECTS.indexOf(bites[bvAt]); closeBite(); if (i !== pmNow) { if (!pmList.includes(i)) pmList = PROJECTS.map((_, k) => k); showProject(i); } });
+  let bvY = null;
+  $('#bvTap').addEventListener('pointerdown', e => bvY = e.clientY);
+  $('#bvTap').addEventListener('pointerup', e => {
+    const d = e.clientY - bvY;
+    if (Math.abs(d) > 50) { if (bites.length > 1) showBite(bvAt + (d < 0 ? 1 : -1)); } else vimeo(bvPlaying ? 'pause' : 'play');
+  });
+  bv.addEventListener('click', e => { if (e.target === bv) closeBite(); });
+  addEventListener('keydown', e => {
+    if (bv.hidden) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') closeBite();
+    if (bites.length > 1 && e.key === 'ArrowDown') showBite(bvAt + 1);
+    if (bites.length > 1 && e.key === 'ArrowUp') showBite(bvAt - 1);
+  }, true);
+  addEventListener('popstate', () => { if (location.hash !== '#bite') closeBite(true); });
   const showProject = i => {
     const p = PROJECTS[i];
-    pmAt = pmList.indexOf(i);
-    if (p.yt) {
-      $('#pmVideo').innerHTML = `<img src="${thumb(p).replace('hqdefault', 'maxresdefault')}" onerror="this.onerror=null;this.src='${thumb(p)}'" alt=""><div class="big" role="button" aria-label="Play video"><i>▶</i><span>Play video</span></div>`;
-      $('#pmVideo .big').addEventListener('click', () => playVideo(p.yt));
-    } else {
-      $('#pmVideo').innerHTML = pic(p);
-    }
+    pmAt = pmList.indexOf(i); pmNow = i;
+    showMain(p); showBites(p);
     $('#pmYear').textContent = p.y + (p.loc ? ' · ' + p.loc : '');
     $('#pmTitle').textContent = p.t;
     $('#pmLink').href = p.link || '#';
     $('#pmLink').textContent = linkLabel(p.link) + ' ↗';
     $('#pmLink').hidden = !p.link;
-    $('#pmWhoL').textContent = p.by.length ? 'Partners' : 'Location';
     $('#pmWho').hidden = !p.by.length && !p.loc;
     $('#pmPeople').innerHTML = !p.by.length ? (p.loc ? `<li><span class="loc">${PIN}${esc(p.loc)}</span></li>` : '') : p.by.map(n => `<li class="pick" data-a="${norm(n)}" title="See all projects with ${n}">${PARTNER_PHOTOS[n] ? `<img class="av" src="${PARTNER_PHOTOS[n]}" alt="">` : dummy(n)}${n}</li>`).join('');
     $('#pmTags').innerHTML = p.cats.map(k => `<button data-k="${k}">${label(k)}</button>`).join('');
     $('#pmPos').textContent = (pmAt + 1) + ' / ' + pmList.length;
-    $('.pm-body').scrollTop = 0;
+    $('.pm-box').scrollTop = 0;
   };
   const openProject = i => {
     // next / previous follow what the visitor is looking at: the filtered gallery, or every project
