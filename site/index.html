@@ -171,10 +171,8 @@ header.scrolled{border-color:var(--t1)}
 /* ================= WORK ================= */
 #work{padding-bottom:clamp(90px,10vw,140px)}
 .sec-top .all{font-size:15px;font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:4px}
-.grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:24px 28px}
-.card:first-child{grid-row:1/3}
+.grid{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px}
 .card .ph{border-radius:14px;isolation:isolate;aspect-ratio:16/9;background:var(--t2);overflow:hidden;position:relative}
-.card:first-child .ph{aspect-ratio:auto;flex:1;min-height:320px}
 .card .ph i{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,var(--t1),transparent 70%);transition:transform 1.2s var(--ease)}
 .card:hover .ph i{transform:scale(1.12)}
 .card{display:flex;flex-direction:column;cursor:pointer;min-width:0}
@@ -303,9 +301,9 @@ footer .brand svg{width:22px;height:22px}
 .gi .m{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gi .m b{font-family:var(--head);font-weight:500;font-size:19px;letter-spacing:-.01em}
 .gi .m span{font-size:13px;color:var(--g3);white-space:nowrap}
-.gi .tags{margin-top:8px;font-size:13px;color:var(--g3);display:flex;gap:8px;white-space:nowrap}
-.gi .tags span{overflow:hidden;text-overflow:ellipsis}
-.gi .tags em,.by em{flex:none;font-style:normal;font-size:13px;font-weight:500;color:var(--ink)}
+.gi .tags,.card .tags{margin-top:8px;font-size:13px;color:var(--g3);display:flex;gap:8px;white-space:nowrap}
+.gi .tags span,.card .tags span{overflow:hidden;text-overflow:ellipsis}
+.tags em,.by em{flex:none;font-style:normal;font-size:13px;font-weight:500;color:var(--ink)}
 .gi:hover em,.card:hover em{text-decoration:underline;text-underline-offset:3px}
 .gi.ph-item .m b{color:var(--g3)}
 .gal-cta{border-top:1px solid var(--t1);padding:clamp(50px,6vw,80px) 0 clamp(60px,7vw,100px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -388,8 +386,7 @@ footer .brand svg{width:22px;height:22px}
   .row .a{grid-column:3;grid-row:1}
   .services-note{display:none}
   .grid{grid-template-columns:1fr 1fr}
-  .card:first-child{grid-column:1/-1;grid-row:auto}
-  .card:first-child .ph{min-height:0;flex:none;aspect-ratio:16/9}
+  .card:first-child{grid-column:1/-1}
   .form{grid-template-columns:1fr}
 }
 @media (max-width:980px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
@@ -776,9 +773,10 @@ footer .brand svg{width:22px;height:22px}
   // home: the 3 newest projects
   $('#recent').innerHTML = PROJECTS.slice(0, 3).map((p, i) => `
     <a class="card rv${i ? ' d' + i : ''}" href="${esc(p.link || '#')}" target="_blank" rel="noopener" data-i="${i}">
-      <div class="ph"><i></i>${pic(p)}<span class="view">${playLabel(p)}</span></div>
-      <div class="meta"><b>${esc(p.t)}</b><span>${p.cats.length >= 4 ? 'Full production' : p.cats.map(label).join(' · ')}</span></div>
+      <div class="ph"><i></i>${pic(p).replace('hqdefault', 'maxresdefault').replace('<img ', `<img onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onload=this.onerror=null;this.src='${thumb(p)}'" `)}<span class="view">${playLabel(p)}</span></div>
+      <div class="meta"><b>${esc(p.t)}</b><span>${p.y}</span></div>
       ${byLine(p)}
+      <div class="tags">${short(p.cats.map(label), ', ', 34)}</div>
     </a>`).join('');
   // tabs = groups (or services, if there is only one group); a group with several services shows them as a second row
   const hasWork = k => PROJECTS.some(p => inCat(p, k));   // a tab only shows once it has a project
