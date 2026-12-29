@@ -180,7 +180,7 @@ header.scrolled{border-color:var(--t1)}
 .card:first-child .ph{aspect-ratio:auto;flex:1;min-height:320px}
 .card .ph i{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,var(--t1),transparent 70%);transition:transform 1.2s var(--ease)}
 .card:hover .ph i{transform:scale(1.12)}
-.card{display:flex;flex-direction:column;cursor:pointer}
+.card{display:flex;flex-direction:column;cursor:pointer;min-width:0}
 .card{color:inherit;text-decoration:none}
 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card:hover .shot,.gi:hover .shot{transform:scale(1.04)}
@@ -509,7 +509,7 @@ footer .brand svg{width:22px;height:22px}
         <textarea id="brief" placeholder="What are you making? A song, a film, an ad? Add your release date and any references."></textarea>
       </div>
       <div class="acts rv d3">
-        <a class="btn w" id="waBtn" href="#" target="_blank" rel="noopener">Send brief on WhatsApp →</a>
+        <button class="btn w" id="briefBtn" type="button">Send brief on WhatsApp →</button>
         <a class="btn o" href="https://ig.me/m/nxs_entertainment" target="_blank" rel="noopener">Message on Instagram</a>
         <small>Your brief opens in WhatsApp with your name and the services you picked.</small>
       </div>
@@ -654,14 +654,14 @@ footer .brand svg{width:22px;height:22px}
   const revealCheck = () => $$('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
   // ---- contact: chips + WhatsApp brief ----
-  const updateWA = () => {
+  // The link is built on click: ad blockers hide <a href="https://wa.me/?text=..."> as a share button.
+  const waLink = () => {
     const name = $('.nm').textContent;
     const picks = $$('.opt.on').map(o => o.textContent);
     const msg = `Hi NXS, I'm ${name}.` + (picks.length ? `\nI need: ${picks.join(', ')}.` : '') + ($('#brief').value.trim() ? `\n\n${$('#brief').value.trim()}` : '');
-    $('#waBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
-  $('#brief').addEventListener('input', updateWA);
-  updateWA();
+  $('#briefBtn').addEventListener('click', () => window.open(waLink(), '_blank', 'noopener'));
 
   // ---- projects gallery ----
   // Services and their groups: written by sync-projects.py from the Services sheet. Do not edit by hand.
@@ -758,7 +758,7 @@ footer .brand svg{width:22px;height:22px}
   $('#aboutCols').style.gridTemplateColumns = innerWidth > 980 ? `repeat(${Math.min(GROUPS.length, 4)},1fr)` : '';
   // contact: one chip per service
   $('#opts').innerHTML = SVC.map(x => `<button class="opt">${esc(x.n)}</button>`).join('') + '<button class="opt">Not sure yet</button>';
-  $$('.opt').forEach(o => o.addEventListener('click', () => { o.classList.toggle('on'); updateWA(); }));
+  $$('.opt').forEach(o => o.addEventListener('click', () => { o.classList.toggle('on'); }));
   // services rows: hover preview + open the gallery on that service
   const list = $('#list'), peek = $('#peek'), peekT = $('#peekT');
   $$('.row').forEach(r => {
@@ -842,7 +842,7 @@ footer .brand svg{width:22px;height:22px}
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pm').classList.contains('open')) closeGallery(); });
   addEventListener('popstate', () => { if (location.hash !== '#projects') closeGallery(true); });
   $('#galStart').addEventListener('click', () => {
-    if (current !== 'all' && !current.startsWith('g:')) { const n = label(current); $$('.opt').forEach(o => { if (o.textContent.toLowerCase() === n.toLowerCase()) o.classList.add('on'); }); updateWA(); }
+    if (current !== 'all' && !current.startsWith('g:')) { const n = label(current); $$('.opt').forEach(o => { if (o.textContent.toLowerCase() === n.toLowerCase()) o.classList.add('on'); }); }
     closeGallery();
     setTimeout(() => $('#contact').scrollIntoView({ behavior: 'smooth' }), 350);
   });
@@ -924,7 +924,7 @@ footer .brand svg{width:22px;height:22px}
     clearTimeout(timer); saved = '';
     const n = P.get('name') || '';
     if (shot === 'ask') { stage = 0; welcome.classList.add('off'); ask.classList.remove('off'); ask.classList.add('play'); input.value = n; size(); stage = 1; }
-    if (shot === 'site') { fill(n || 'Friend'); openSite(); $$('.rv').forEach(el => el.classList.add('in')); updateWA(); }
+    if (shot === 'site') { fill(n || 'Friend'); openSite(); $$('.rv').forEach(el => el.classList.add('in')); }
   }
 })();
 </script>
